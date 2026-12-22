@@ -3,3 +3,30 @@
 <title>抓宠手感试抓</title>
 <script>location.replace('小样.html?test=1&v=' + Date.now());</script>
 </head><body><p><a href="小样.html?test=1">点这里开始试抓</a></p></body></html>
+<script>// 手机上看网页(外壳.py 放进每个部分的末尾;宽于 700 的屏幕什么都不做):
+// 并排的窄卡片改为上下排;表格的格子不再压成一字一行;宽表、宽图放进可左右滑动的框,整页不横向滚动
+(()=>{if(!matchMedia("(max-width:700px)").matches)return;
+const css=document.createElement("style");css.textContent=`.m-x{overflow-x:auto;width:0;min-width:100%;-webkit-overflow-scrolling:touch}.m-x::before{content:"可左右滑动";display:block;position:sticky;left:0;width:max-content;font:12px/1.8 system-ui,sans-serif;color:#5b636d;background:rgba(255,255,255,.85);padding:0 6px;border-radius:4px}
+.m-a{align-self:center!important;transform:rotate(90deg);margin:0!important;padding:0!important}.m-g{grid-template-columns:minmax(0,1fr)!important}.m-g>*{grid-column:auto!important;grid-row:auto!important;min-width:0!important;width:auto!important}.m-f{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}.m-f>*{width:auto!important;max-width:none!important;min-width:0!important;flex:none!important}`;document.head.append(css);
+const W=()=>document.documentElement.clientWidth,box=e=>e.getBoundingClientRect(),st=e=>getComputedStyle(e),own=e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data.trim()).join("");
+const inX=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement)if(/auto|scroll|hidden/.test(st(p).overflowX))return true;return false};
+const slide=e=>{if(st(e.parentElement).display==="inline-block")e.parentElement.style.display="block";const d=document.createElement("div");d.className="m-x";e.before(d);d.append(e);for(let p=d;p&&p!==document.body;p=p.parentElement)if(box(p).right>W()+1){p.style.minWidth="0";p.style.maxWidth="100%"}};
+const squeezed=e=>{if(e.closest("svg"))return false;const t=e.textContent.trim();if(t.length<6)return false;const s=st(e),w=e.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),f=parseFloat(s.fontSize);return s.writingMode==="horizontal-tb"&&w>0&&w<f*7.5&&box(e).height>f*5};
+const pile=(p,kids,c)=>{p.classList.add(c);p.style.gap="14px";for(const k of kids)if(/^[→⟶➜▶›>]$/.test(k.textContent.trim()))k.classList.add("m-a")};
+const stack=e=>{for(let c=e,p=e.parentElement;p&&!p.closest("svg");c=p,p=p.parentElement){if(p.tagName==="TABLE")return;const s=st(p),kids=[...p.children].filter(k=>box(k).width>0&&st(k).position!=="absolute");
+ if(kids.length<2||box(c).width>box(p).width*.62)continue;if(s.display.includes("grid")&&s.gridTemplateColumns.split(" ").length>1)return pile(p,kids,"m-g");if(s.display.includes("flex")&&s.flexDirection.startsWith("row"))return pile(p,kids,"m-f")}};
+const run=()=>{
+ for(const e of document.querySelectorAll("body div,body ul,body section")){const s=st(e);if(s.display.includes("flex")&&s.flexDirection.startsWith("row")&&!e.closest("svg,table")){const K=[...e.children].filter(k=>box(k).width>0);if(K.length>1&&K.some(k=>box(k).right>W()+1)&&!inX(K[0])&&!/auto|scroll/.test(s.overflowX))pile(e,K,"m-f")}
+  else if(s.display.includes("grid")&&!e.closest("svg,table")&&[...e.children].some(k=>box(k).right>W()+1)&&!inX(e)&&!e.querySelector(":scope>svg,:scope>canvas")){const c=s.gridTemplateColumns.split(" ").map(parseFloat);if(c.length>1)e.style.gridTemplateColumns=c.map(x=>x<60?x+"px":`minmax(0,${x}fr)`).join(" ")}}
+ for(let i=0;i<3;i++)for(const e of document.body.querySelectorAll("div,li,p,h2,h3,h4,span,b,q,em,small,section,article,figcaption"))if(!e.closest("td,th")&&(own(e).length>5||e.tagName==="LI")&&squeezed(e))stack(e);
+ for(const t of document.querySelectorAll("table")){if(!box(t).width||t.dataset.m)continue;const C=[...t.querySelectorAll("td,th")];if(!C.some(c=>squeezed(c)||c.style.width)&&box(t).right<=W()+1&&t.scrollWidth<=t.clientWidth+1&&!C.some(c=>c.scrollWidth>c.clientWidth+2))continue;
+  t.dataset.m=1;t.style.tableLayout="auto";for(const c of C)if(c.colSpan<2){const n=c.textContent.replace(/\s+/g,"").length;c.style.minWidth=(n<6?n:n<14?Math.min(n,7):n<40?10:14)+"em";if(c.style.width)c.style.width="auto"}
+  if(!inX(t)&&box(t).right>W()+1)slide(t)}
+ for(const g of document.querySelectorAll("svg[viewBox]")){if(g.dataset.m||box(g).width<200||inX(g))continue;      // 跟着屏幕缩小的图:字小到看不清就按能看清的大小显示,左右滑动
+  const F=[...g.querySelectorAll("text")].map(x=>parseFloat(st(x).fontSize)).sort((a,b)=>a-b);if(F.length<4)continue;const V=g.viewBox.baseVal.width,f=F[F.length>>1];
+  if(V&&f*box(g).width/V<8.5){g.dataset.m=1;g.style.width=Math.round(V*10.5/f)+"px";g.style.maxWidth="none";g.style.height="auto";slide(g)}}
+ for(const m of document.querySelectorAll("img,video"))if(box(m).right>W()+1&&!inX(m)){m.style.maxWidth="100%";m.style.height="auto"}
+ for(const e of document.querySelectorAll("svg,canvas,body div,pre,ul"))if(box(e).width&&box(e).right>(/^svg$/i.test(e.tagName)?Math.min(W(),box(e.parentElement).right):W())+1&&!e.parentElement.closest("svg,.m-x")&&!inX(e)&&(/^(svg|canvas)$/i.test(e.tagName)||e.style.width||st(e).position==="relative"&&[...e.children].some(k=>st(k).position==="absolute")))slide(e);
+ for(const e of document.querySelectorAll("body div,body span,body section"))if(box(e).width&&box(e).right>W()+1&&!e.closest("svg,.m-x")&&!inX(e)&&box(e.parentElement).right<=W()+1){e.style.boxSizing="border-box";e.style.maxWidth="100%";e.style.marginLeft=e.style.marginRight="0"}};
+const soon=()=>setTimeout(run,60);document.readyState==="complete"?run():addEventListener("load",run);document.addEventListener("toggle",soon,true);document.addEventListener("click",soon)})();
+</script>
