@@ -113,14 +113,15 @@ const url=t=>URL.createObjectURL(new Blob([t],{type:"text/html;charset=utf-8"}))
 const fit=f=>{const d=f.contentDocument;if(!d||!d.body)return;const s=f.contentWindow.getComputedStyle(d.body),h=Math.ceil(d.body.getBoundingClientRect().height+parseFloat(s.marginTop)+parseFloat(s.marginBottom));
  if(h&&Math.abs(h-f.clientHeight)>2)f.style.height=h+"px";const m=d.documentElement.scrollHeight;if(m>f.clientHeight+2)f.style.height=m+"px"};
 const key=e=>{if(e.ctrlKey&&e.altKey&&e.code==="KeyM"){e.preventDefault();(document.getElementById("own")||document.body).scrollIntoView({behavior:"smooth"})}};addEventListener("keydown",key);      // Ctrl+Alt+M 回到本页脑图
+const al=f=>{try{const o=document.querySelector("#own>*"),h=f&&!f.hidden&&f.contentDocument&&f.contentDocument.querySelector("h1,h2,h3,p");if(!o||!h)return;const x=h.getBoundingClientRect().left+f.getBoundingClientRect().left-parseFloat(getComputedStyle(o.parentElement).paddingLeft);o.style.marginLeft=x>innerWidth*.3||f.classList.contains("full")?"":Math.max(0,Math.round(x))+"px"}catch(e){}};addEventListener("resize",()=>F.forEach(al));      // 本页脑图一栏与正文左边线对齐(正文版心各页不同)
 const make=i=>{const p=P.list[i],f=document.createElement("iframe");f.className="part"+(p.full?" full":"");f.title=p.name;F[i]=f;
  R[i]=new Promise(ok=>f.addEventListener("load",()=>{const d=f.contentDocument;
   d.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(a&&/^https?:/.test(a.getAttribute("href"))&&!a.target)a.target="_blank"},true);
   f.contentWindow.addEventListener("keydown",key);
   d.querySelectorAll("iframe[data-inc]").forEach(x=>{x.src=url(P.inc[x.dataset.inc])+(x.dataset.at||"")});
-  if(!p.full){fit(f);new f.contentWindow.ResizeObserver(()=>fit(f)).observe(d.body);d.fonts&&d.fonts.ready.then(()=>fit(f))}ok(f)},{once:true}));
+  if(!p.full){fit(f);new f.contentWindow.ResizeObserver(()=>fit(f)).observe(d.body);d.fonts&&d.fonts.ready.then(()=>fit(f))}al(f);ok(f)},{once:true}));
  f.src=url(p.html);box.append(f)};
-const show=i=>{if(!F[i])make(i);F.forEach((f,j)=>f.hidden=j!==i);tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i));if(!P.list[i].full&&F[i].contentDocument)setTimeout(()=>fit(F[i]),0);return R[i]};
+const show=i=>{if(!F[i])make(i);F.forEach((f,j)=>f.hidden=j!==i);tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i));if(!P.list[i].full&&F[i].contentDocument)setTimeout(()=>fit(F[i]),0);setTimeout(()=>al(F[i]),0);return R[i]};
 tabs.forEach((b,i)=>b.onclick=()=>show(i));
 // 点本页脑图停到那一节:刚打开的页签、刚展开的内容高度还在变,先等排好再滚;没滚到就直接定位(读者自己滚动过则不动)
 const land=async(f,n)=>{const at=()=>n.getBoundingClientRect().top+(n===f?0:f.getBoundingClientRect().top),wait=t=>new Promise(r=>setTimeout(r,t));let own=0;const mine=()=>own=1,W=[window,f.contentWindow],E=["wheel","touchstart","keydown","mousedown"];
