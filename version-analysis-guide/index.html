@@ -1,15 +1,17 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>版本数据分析指南</title><style>
-*{box-sizing:border-box}body{margin:0;background:#ffffff;color:#1f2328;font:14px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mm-ink:#3b4599;--mm-soft:#eef0fb;--mm-line:#c5cae8}
-#own{background:#fff;border-bottom:1px solid #d8dde3;padding:14px 24px 8px}#own>*{margin-left:max(0px,calc(50vw - 588px))}
+*{box-sizing:border-box}body{margin:0;background:#fbfbf9;color:#161614;font:14px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mm-ink:#161614;--mm-soft:#f1f1ed;--mm-line:#c9c9c3}
+#own{background:#fff;border-bottom:1px solid #e4e4df;padding:14px 24px 8px}#own>*{margin-left:max(0px,calc(50vw - 588px))}
 #own h2{font-size:16px;line-height:1.5;margin:0 0 6px}/*收起时标题和总标题排成一行*/#own>:has(.mm-root.mm-shut){display:flex;align-items:center;gap:14px}#own>:has(.mm-root.mm-shut) h2{margin:0;flex:none}#own .mm-root.mm-shut>.mm-t{max-width:none!important;padding:6px 12px;font-size:14px}#own .mm-box:has(.mm-root.mm-shut){padding:2px}#own .mm-t{max-width:440px}
-#own a{color:inherit;text-decoration:underline;text-decoration-color:#c5cae8;text-underline-offset:3px}#own a:hover{color:#4f5bc4}#own .mm-root>.mm-t{max-width:220px}
+#own a{color:inherit;text-decoration:underline;text-decoration-color:#c9c9c3;text-underline-offset:3px}#own a:hover{color:#161614}#own .mm-root>.mm-t{max-width:220px}
 #tabs{display:flex;flex-wrap:wrap;gap:8px;max-width:1080px;margin:14px auto 0;padding:0 24px}
-#tabs button{font:inherit;font-size:14px;padding:4px 12px;border:1px solid #d8dde3;border-radius:6px;background:#fff;color:#1f2328;cursor:pointer}#tabs button[aria-selected=true]{background:#4f5bc4;border-color:#4f5bc4;color:#fff}
-:focus-visible{outline:2px solid #4f5bc4;outline-offset:2px}iframe.part{display:block;width:100%;border:0;height:80vh}iframe.part.full{height:max(560px,calc(100vh - 24px))}iframe[hidden]{display:none}
-#ver{max-width:1080px;margin:0 auto;padding:6px 24px 60px;color:#5b636d;font-size:12px}
-#newer{position:fixed;right:16px;bottom:16px;font:inherit;font-size:12px;padding:6px 14px;border:0;border-radius:6px;background:#4f5bc4;color:#fff;cursor:pointer;z-index:9}
+#tabs button{font:inherit;font-size:14px;padding:4px 12px;border:1px solid #e4e4df;border-radius:6px;background:#fff;color:#161614;cursor:pointer}#tabs button[aria-selected=true]{background:#161614;border-color:#161614;color:#fff}
+:focus-visible{outline:2px solid #161614;outline-offset:2px}iframe.part{display:block;width:100%;border:0;height:80vh}iframe.part.full{height:max(560px,calc(100vh - 24px))}iframe[hidden]{display:none}
+#ver{max-width:1080px;margin:0 auto;padding:6px 24px 60px;color:#6b6b64;font-size:12px}
+#newer{position:fixed;right:16px;bottom:16px;font:inherit;font-size:12px;padding:6px 14px;border:0;border-radius:6px;background:#161614;color:#fff;cursor:pointer;z-index:9}
 @media(max-width:700px){#own{padding:10px 14px 6px}#own .mm-t,#own .mm-root>.mm-t{max-width:none}#tabs{padding:0 14px}}
 #lead{max-width:1080px;margin:14px auto 0;padding:0 24px}#lead .fs{margin:0}@media(max-width:700px){#lead{padding:0 14px}#tabs.many{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#tabs.many button{flex:none}}
+/* 2026-12-24 与面板同一套"墨与朱":纸色底、墨色字与线、衬线标题 */
+#own{background:#fbfbf9;border-bottom:2px solid #161614}#own h2{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;font-size:22px;font-weight:700}#tabs button{background:#fbfbf9;border-radius:4px}iframe.part{background:#fff}
 
 .mm{--i:var(--mm-ink,#2f4a3c);--s:var(--mm-soft,#e6ecdf);--l:var(--mm-line,#b4bdb2);font-size:14px;line-height:1.5}
 .mm-bar{display:flex;gap:16px;margin:0 0 8px}.mm-bar button{border:0;background:none;padding:2px 0;font:inherit;color:var(--i);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
